@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti 💛</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    background: #fff8dc;
+}
+
+/* Pantalla inicial */
+#inicio {
+    background: linear-gradient(135deg, #FFD54F, #FFF176);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* Partículas */
+.particula {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: flotar 8s infinite;
+}
+
+@keyframes flotar {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-100px); }
+    100% { transform: translateY(0); }
+}
+
+/* Botón */
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* Contenido */
+#contenido {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    animation: fadeIn 1s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+img, video {
+    width: 90%;
+    max-width: 500px;
+    border-radius: 15px;
+}
+
+/* Carta */
+.carta {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 500px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    min-height: 120px;
+    text-align: left;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="inicio">
+    <h1>💛 Para ti 💛</h1>
+    <button onclick="entrar()">
+        te amo, dale click a continuar rápido jijiji
+    </button>
+</div>
+
+<div id="contenido">
+    <h2 id="contador"></h2>
+
+    <img src="foto.jpg">
+
+    <div class="carta">
+        <p id="texto"></p>
+    </div>
+
+    <h3>🎥 Un video para ti</h3>
+    <video controls>
+        <source src="C:\Users\fausto.morales\Desktop\Carpeta\video.mp4" type="video/mp4">
+    </video>
+</div>
+
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// Generar partículas
+for(let i=0;i<25;i++){
+    let p = document.createElement("div");
+    p.className="particula";
+    p.style.left = Math.random()*100+"%";
+    p.style.top = Math.random()*100+"%";
+    p.style.background = `hsl(${Math.random()*360},70%,70%)`;
+    document.body.appendChild(p);
+}
+
+// Entrar
+function entrar(){
+    document.getElementById("inicio").style.display="none";
+    document.getElementById("contenido").style.display="block";
+    document.body.style.overflow="auto";
+    document.getElementById("musica").play();
+    escribirTexto();
+}
+
+// Contador avanzado
+function calcularTiempo(){
+    const inicio = new Date("2024-12-17");
+    const hoy = new Date();
+
+    let años = hoy.getFullYear() - inicio.getFullYear();
+    let meses = hoy.getMonth() - inicio.getMonth();
+    let dias = hoy.getDate() - inicio.getDate();
+
+    if (dias < 0) {
+        meses--;
+        dias += 30;
+    }
+
+    if (meses < 0) {
+        años--;
+        meses += 12;
+    }
+
+    document.getElementById("contador").innerText =
+    `Llevamos ${años} años, ${meses} meses y ${dias} días juntos 💕`;
+}
+
+setInterval(calcularTiempo,1000);
+calcularTiempo();
+
+// Efecto máquina de escribir
+const mensaje = `Gracias por cada momento contigo.
+Eres lo mejor que me ha pasado.
+Cada día a tu lado es especial 💛`;
+
+let i = 0;
+
+function escribirTexto(){
+    if(i < mensaje.length){
+        document.getElementById("texto").innerHTML += mensaje.charAt(i);
+        i++;
+        setTimeout(escribirTexto, 40);
+    }
+}
+
+</script>
+
+</body>
+</html>
